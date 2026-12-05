@@ -23,8 +23,8 @@ feel like one family. Gameplay stays Farm Fury's own: launch animals at robot fo
 
 ## 1. Game Vision
 
-The Harvest Robots have seized the farm — automated every field, caged every animal, turned the barn into a robot
-factory. The animals launch themselves from a cannon across nine worlds to take it back.
+The Harvest Robots have walled themselves into fortresses across the nine lands the free-roaming animals of
+Sunflower Hollow chased them through (Chapter 3 of the Farm Fury saga, after Arcade and Stampede). The animals launch themselves from a cannon across nine worlds to take it back.
 
 **Core fantasy:** aim your animals, wreck everything in your path, take back the farm. Pure cartoon destruction joy.
 
@@ -82,9 +82,11 @@ the New Character page.
 | **Gerald** (turkey) | **Feather Bombs** — drops three bombs that burst in a small radius | Ruffled feathers | Clustered robots, wood | World 4 |
 | **Billy** (goat) | **Mud Throw** — one mud ball that splats over a wide radius | Goats love mud | Spread-out structures | World 4 |
 
-Personalities (from v2): Cluck anxious then delighted; Bessie slow and dignified, devastating on impact; Percy
-gleeful chaos; Woolly bewildered by its clones; Ducky smug; Horace noble until the kick; Gerald self-important;
-Billy furious and unstoppable.
+Personalities (franchise canon, 2026-12-05, from the animated series; full profiles in Farm Fury: Arcade's GDD
+Section 4.2): Cluck young, brave and full of life; Bessie calm, wise, dry-witted commander; Percy happy-go-lucky;
+Woolly the anxious overthinker; Ducky a laid-back cool dude (he); Horace a noble horse; Gerald the hot-tempered old grump;
+Billy a young, energetic goat. The animals are free-roaming farm animals, never caged; the team is "the Farm Fury" and
+the farm is Sunflower Hollow.
 
 **Art:** each animal has cannon-game poses — Idle, Loaded, In-flight, Impact, Trigger (ability) — plus a framed
 select card and a thumbs-up portrait used in the in-game queue. Horace's ability and impact poses are pending
