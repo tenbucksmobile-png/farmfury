@@ -1091,6 +1091,8 @@ public static partial class SceneSetup
         Set("iosRewardedAdUnitId", LevelPlayIosRewarded);
         Set("iosInterstitialAdUnitId", LevelPlayIosInterstitial);
         Set("iosBannerAdUnitId", LevelPlayIosBanner);
+        // General audience (13+) since 1.0.1 (2026-12-10): not child-directed; consent via PrivacyConsent (UMP + ATT).
+        so.FindProperty("childDirected").boolValue = false;
         so.ApplyModifiedProperties();
         Debug.Log("[FarmFury] AdManager LevelPlay config: Android key " + (string.IsNullOrEmpty(LevelPlayAndroidAppKey) ? "MISSING" : "set") +
                   ", iOS key " + (string.IsNullOrEmpty(LevelPlayIosAppKey) ? "MISSING" : "set") + ".");

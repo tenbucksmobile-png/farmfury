@@ -15,6 +15,9 @@ using UnityEngine;
 ///    adapter, LevelPlay/Editor/ISAdMobAdapterDependencies.xml) throws at launch without it, before Unity even starts.
 ///  - strips any "-ld64" from OTHER_LDFLAGS (the classic-linker flag an SDK may add; Xcode 26 rejects it — the
 ///    franchise's Xcode 26 gotcha, same call as Stampede's).
+///  - NSUserTrackingUsageDescription (1.0.1, general audience): the text of Apple's App Tracking Transparency prompt,
+///    which FarmFury.Shared.Monetisation.PrivacyConsent shows after Google's consent message. Without it iOS kills
+///    the app the moment the prompt is requested.
 ///  - adds the app's own privacy manifest (Assets/iOS/PrivacyInfo.xcprivacy, Stampede's: UserDefaults, reason CA92.1,
 ///    for PlayerPrefs), without which Apple rejects the upload. The SDKs bring their own manifests.
 /// </summary>
@@ -26,6 +29,10 @@ public class FarmFuryIosBuild : IPostprocessBuildWithReport
     /// Not the LevelPlay app key or the ad unit ids, which live on AdManager in the scene / in the LevelPlay dashboard.
     /// (Android's, ~6913458246, is in Assets/Plugins/Android/AndroidManifest.xml.)</summary>
     private const string AdMobAppId = "ca-app-pub-1264425755955045~9969711472";
+
+    /// <summary>Shown in Apple's tracking prompt (general audience since 1.0.1).</summary>
+    private const string TrackingUsageDescription =
+        "Your data will be used to show you more relevant ads, which keep Farm Fury free to play.";
 
     public int callbackOrder => 100;
 
@@ -51,6 +58,7 @@ public class FarmFuryIosBuild : IPostprocessBuildWithReport
         plist.root.SetString("CFBundleDisplayName", HomeScreenName);
         plist.root.SetBoolean("ITSAppUsesNonExemptEncryption", false);
         plist.root.SetString("GADApplicationIdentifier", AdMobAppId);
+        plist.root.SetString("NSUserTrackingUsageDescription", TrackingUsageDescription);
         plist.WriteToFile(plistPath);
     }
 

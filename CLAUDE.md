@@ -172,6 +172,17 @@ needing a live pass before shipping.
 - **Cross-promo (2026-11-18):** Stampede (`fce0746`) and Arcade (`8047602`) menu hubs now advertise Cannonfire (App Store
   6834522614); their `CrossPromo.CannonfireOnGooglePlay` keeps the card off Android - set it true in both once Cannonfire
   is on Google Play. Card art `Sprites/UI/Franchise/CrossPromo/Cannonfire.png`.
+- **General audience (2026-12-10, 1.0.1 in progress - user decision):** ads weren't filling under child-directed
+  settings, so Cannonfire leaves Google Play's Families programme / Apple's Kids category and targets 13+. Shared core
+  0.5.0: `AdManager.childDirected` (scene + `SceneSetup.WireAdManagerConfig` set it false) and `PrivacyConsent` (Google
+  UMP consent message - needs the GDPR + US states messages published in AdMob > Privacy & messaging - then the iOS ATT
+  prompt) before LevelPlay Init and analytics; a "Privacy Choices" button on Legal where required. Android manifest
+  keeps the AD_ID / ad-services permissions now; `FarmFuryIosBuild` adds NSUserTrackingUsageDescription;
+  `PrivacyInfo.xcprivacy` declares tracking + Device ID / Advertising Data / Product Interaction. Version 1.0.1,
+  versionCode 2, iOS build 3. Store-side steps (Play target audience 13+, Advertising ID, Data safety; App Store Kids
+  category off, age rating, privacy label; Unity Analytics "targeted to children" off) and the website
+  (app-ads.txt LevelPlay lines, privacy policy) still to do. Stampede and Arcade have their own AdManager (not core).
+
 ### Recent major work (newest first — see `docs/HISTORY.md` for full detail on each)
 
 - **2026-11-13 (latest) — App icon, Arcade promo icon.** `Sprites/AppIcon.png` is now the user's

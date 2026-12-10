@@ -2030,6 +2030,9 @@ MonoBehaviour:
   iosInterstitialAdUnitId: wteebsq09o795d9d
   androidBannerAdUnitId: rrhw0hhrp8cbibo3
   iosBannerAdUnitId: xpfpse4z5v88lglq
+  childDirected: 0
+  consentDebugEea: 0
+  consentTestDeviceId: 
   enableTestSuite: 1
   autoLaunchTestSuite: 1
   interstitialLevelInterval: 6
