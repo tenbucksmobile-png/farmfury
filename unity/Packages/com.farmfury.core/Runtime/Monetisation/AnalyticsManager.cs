@@ -13,8 +13,10 @@ namespace FarmFury.Shared.Monetisation
     /// "targeted to children" set to Yes, as for Arcade) and the custom events registered in the Analytics Event
     /// Manager; unregistered events are silently dropped by the dashboard. Without a linked project, init fails
     /// with a warning and events are dropped.
-    /// StartDataCollection() is kept (as in Arcade) over the newer consent API: the app is child-directed by
-    /// default and has no consent UI.
+    /// Consent (core 0.5.0): data collection waits for <see cref="PrivacyConsent"/> (started by AdManager). A
+    /// child-directed game starts at once, as before. A general-audience game starts only when the user's region
+    /// needs no consent or they gave it (TCF purpose 1), and stops / restarts if they change it later. The Unity
+    /// Cloud project's "targeted to children" setting must match the game's audience.
     /// </summary>
     public class AnalyticsManager : MonoSingleton<AnalyticsManager>
     {
@@ -25,16 +27,47 @@ namespace FarmFury.Shared.Monetisation
             try
             {
                 await UnityServices.InitializeAsync();
-                AnalyticsService.Instance.StartDataCollection();
-                IsInitialized = true;
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
-                Debug.Log($"[AnalyticsManager] Initialized. userId={AnalyticsService.Instance.GetAnalyticsUserID()} " +
-                    $"sessionId={AnalyticsService.Instance.SessionID}");
-#endif
+                PrivacyConsent.WhenReady(ApplyConsent);
+                PrivacyConsent.Changed += ApplyConsent;
             }
             catch (Exception e)
             {
                 Debug.LogWarning($"[AnalyticsManager] Unity Gaming Services init failed: {e.Message}");
+            }
+        }
+
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+            PrivacyConsent.Changed -= ApplyConsent;
+        }
+
+        /// <summary>Starts or stops data collection to match the consent answer.</summary>
+        private void ApplyConsent()
+        {
+            if (this == null) return;
+            try
+            {
+                if (PrivacyConsent.AnalyticsAllowed)
+                {
+                    if (IsInitialized) return;
+                    AnalyticsService.Instance.StartDataCollection();
+                    IsInitialized = true;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+                    Debug.Log($"[AnalyticsManager] Initialized. userId={AnalyticsService.Instance.GetAnalyticsUserID()} " +
+                        $"sessionId={AnalyticsService.Instance.SessionID}");
+#endif
+                }
+                else
+                {
+                    if (IsInitialized) AnalyticsService.Instance.StopDataCollection();
+                    IsInitialized = false;
+                    Debug.Log("[AnalyticsManager] No analytics consent; data collection off.");
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"[AnalyticsManager] Consent change failed: {e.Message}");
             }
         }
 

@@ -1,5 +1,22 @@
 # Changelog – com.farmfury.core
 
+## 0.5.0 – 2026-12-10
+- Audience switch for a game leaving Google Play's Families programme / Apple's Kids category. `AdManager` gains
+  serialized `childDirected` (default **true** = unchanged behaviour), `consentDebugEea`, `consentTestDeviceId`.
+  Off: `is_child_directed` false, no device-id opt-out, LevelPlay's GDPR flag from the consent answer, and Init
+  waits for the consent flow.
+- New `PrivacyConsent` (`FarmFury.Shared.Monetisation`): Google UMP (the AdMob Privacy & messaging consent message,
+  shown only where the region needs it) then, on iOS, the App Tracking Transparency prompt; `WhenReady`,
+  `CanRequestAds`, `GdprApplies`, `StorageConsentGiven`, `AnalyticsAllowed`, `PrivacyOptionsRequired`,
+  `ShowPrivacyOptions`, `Changed`. Android through JNI (no plugin), iOS through `Runtime/Plugins/iOS/FFConsent.mm`
+  (links AppTrackingTransparency). `Editor/FarmFuryConsentDependencies.xml` pins UMP (Android 3.1.0, iOS pod).
+  12 s timeout: ads / analytics are never blocked for good.
+- `AnalyticsManager` starts data collection once consent is known (at once when child-directed, as before) and
+  stops / restarts on `PrivacyConsent.Changed`.
+- `LegalScreen`: a "Privacy Choices" plaque (reopens the consent form) when `PrivacyOptionsRequired`.
+- A general-audience game must also add `NSUserTrackingUsageDescription` to Info.plist (its iOS post-build) and keep
+  the Android `AD_ID` permission (drop any `tools:node="remove"` for it).
+
 ## 0.4.1 – 2026-11-13
 - `WideArt.Place` no longer resets the pivot (identical to the games' `ResultsScreen.PlaceInArt`).
 
