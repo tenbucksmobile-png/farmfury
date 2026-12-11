@@ -179,9 +179,16 @@ needing a live pass before shipping.
   prompt) before LevelPlay Init and analytics; a "Privacy Choices" button on Legal where required. Android manifest
   keeps the AD_ID / ad-services permissions now; `FarmFuryIosBuild` adds NSUserTrackingUsageDescription;
   `PrivacyInfo.xcprivacy` declares tracking + Device ID / Advertising Data / Product Interaction. Version 1.0.1,
-  versionCode 2, iOS build 3. Store-side steps (Play target audience 13+, Advertising ID, Data safety; App Store Kids
-  category off, age rating, privacy label; Unity Analytics "targeted to children" off) and the website
-  (app-ads.txt LevelPlay lines, privacy policy) still to do. Stampede and Arcade have their own AdManager (not core).
+  versionCode 2, iOS build 3. Stampede and Arcade have their own AdManager (not core).
+  **Console status 2026-12-11:** done - AdMob GDPR + US states messages published (Cannonfire + Stampede, both
+  platforms), AdMob account max ad rating G -> PG; Play target audience 13+ + Data safety (in review), Advertising ID
+  declared; App Store privacy label published (tracking: coarse location, device ID, advertising data; nothing linked;
+  never in the Kids category, 9+ kept); Unity dashboard Apps page child-directed designation changed (user).
+  Open: LevelPlay's "ironSource Ads COPPA: Directed" on both apps (2985da825 / 2985d6e9d) is locked and separate from
+  the Unity setting - support ticket; build the 1.0.1 AAB (needs FF_KEYSTORE_PASS / FF_KEYALIAS_PASS) + iOS build 3 and
+  submit (the live 1.0 still sends is_child_directed=true on every ad request); website app-ads.txt LevelPlay lines +
+  privacy policy. Stampede 1.0.2 code is on its `general-audience` branch (unmerged); Arcade not started (its Unity
+  Android app sits under project "Farm Fury Old" - ask Unity support to move it, don't re-create).
 
 ### Recent major work (newest first — see `docs/HISTORY.md` for full detail on each)
 
