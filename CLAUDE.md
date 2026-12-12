@@ -172,23 +172,33 @@ needing a live pass before shipping.
 - **Cross-promo (2026-11-18):** Stampede (`fce0746`) and Arcade (`8047602`) menu hubs now advertise Cannonfire (App Store
   6834522614); their `CrossPromo.CannonfireOnGooglePlay` keeps the card off Android - set it true in both once Cannonfire
   is on Google Play. Card art `Sprites/UI/Franchise/CrossPromo/Cannonfire.png`.
-- **General audience (2026-12-10, 1.0.1 in progress - user decision):** ads weren't filling under child-directed
+- **General audience (2026-12-10, user decision; all three games submitted 2026-12-12):** ads weren't filling under child-directed
   settings, so Cannonfire leaves Google Play's Families programme / Apple's Kids category and targets 13+. Shared core
   0.5.0: `AdManager.childDirected` (scene + `SceneSetup.WireAdManagerConfig` set it false) and `PrivacyConsent` (Google
   UMP consent message - needs the GDPR + US states messages published in AdMob > Privacy & messaging - then the iOS ATT
   prompt) before LevelPlay Init and analytics; a "Privacy Choices" button on Legal where required. Android manifest
   keeps the AD_ID / ad-services permissions now; `FarmFuryIosBuild` adds NSUserTrackingUsageDescription;
-  `PrivacyInfo.xcprivacy` declares tracking + Device ID / Advertising Data / Product Interaction. Version 1.0.1,
-  versionCode 2, iOS build 3. Stampede and Arcade have their own AdManager (not core).
+  `PrivacyInfo.xcprivacy` declares Device ID / Advertising Data / Product Interaction with **NSPrivacyTracking false**
+  (Apple rejected build 3 as Invalid Binary, ITMS-91064: tracking true needs a non-empty NSPrivacyTrackingDomains).
+  Version 1.0.1, versionCode 2, iOS build 4. Stampede and Arcade have their own AdManager (not core).
   **Console status 2026-12-11:** done - AdMob GDPR + US states messages published (Cannonfire + Stampede, both
   platforms), AdMob account max ad rating G -> PG; Play target audience 13+ + Data safety (in review), Advertising ID
   declared; App Store privacy label published (tracking: coarse location, device ID, advertising data; nothing linked;
   never in the Kids category, 9+ kept); Unity dashboard Apps page child-directed designation changed (user).
-  Open: LevelPlay's "ironSource Ads COPPA: Directed" on both apps (2985da825 / 2985d6e9d) is locked and separate from
-  the Unity setting - support ticket; build the 1.0.1 AAB (needs FF_KEYSTORE_PASS / FF_KEYALIAS_PASS) + iOS build 3 and
-  submit (the live 1.0 still sends is_child_directed=true on every ad request); website app-ads.txt LevelPlay lines +
-  privacy policy. Stampede 1.0.2 code is on its `general-audience` branch (unmerged); Arcade not started (its Unity
-  Android app sits under project "Farm Fury Old" - ask Unity support to move it, don't re-create).
+  **Status 2026-12-12:**
+  - Cannonfire: Android 1.0.1 (versionCode 2) submitted to Play with the 13+ / Data safety review; iOS 1.0.1 build 4
+    Waiting for Review (commit 307d157).
+  - Stampede 1.0.2 (main 82d5ddf): iOS build 7 Waiting for Review, privacy label published. Android AAB (versionCode 3)
+    not built yet - build in its Editor, upload, then send the saved Ad ID declaration (No -> Yes) with it.
+  - Arcade 1.0.2 (bf819a4, main + marketing/meta-relaunch; own PrivacyConsent copy in FarmFuryArcade.Core, Privacy
+    Choices on Legal): iOS build 10 Waiting for Review, privacy label published. Android AAB (versionCode 6) not built
+    yet; Ad ID declaration saved, not sent.
+  - AdMob GDPR + US states messages now cover all six apps (Arcade added 2026-12-12). Unity dashboard designation:
+    general audience on all six. Website privacy/terms v3.0 + app-ads.txt LevelPlay lines live (one-word privacy fix zip
+    pending upload).
+  - Open Unity support tickets (support-ads.unity.com/s/cases): LevelPlay COPPA flag (locked, separate from the Unity
+    setting) #00950308 Cannonfire, #00950319 Stampede, #00950322 Arcade; #00950327 move Arcade's Android app out of
+    "Farm Fury Old" into FarmFuryArcade (don't delete / re-create it - the Game ID would change).
 
 ### Recent major work (newest first — see `docs/HISTORY.md` for full detail on each)
 
