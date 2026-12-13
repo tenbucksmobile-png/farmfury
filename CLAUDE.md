@@ -185,14 +185,15 @@ needing a live pass before shipping.
   platforms), AdMob account max ad rating G -> PG; Play target audience 13+ + Data safety (in review), Advertising ID
   declared; App Store privacy label published (tracking: coarse location, device ID, advertising data; nothing linked;
   never in the Kids category, 9+ kept); Unity dashboard Apps page child-directed designation changed (user).
-  **Status 2026-12-12:**
-  - Cannonfire: Android 1.0.1 (versionCode 2) submitted to Play with the 13+ / Data safety review; iOS 1.0.1 build 4
-    Waiting for Review (commit 307d157).
-  - Stampede 1.0.2 (main 82d5ddf): iOS build 7 Waiting for Review, privacy label published. Android AAB (versionCode 3)
-    not built yet - build in its Editor, upload, then send the saved Ad ID declaration (No -> Yes) with it.
-  - Arcade 1.0.2 (bf819a4, main + marketing/meta-relaunch; own PrivacyConsent copy in FarmFuryArcade.Core, Privacy
-    Choices on Legal): iOS build 10 Waiting for Review, privacy label published. Android AAB (versionCode 6) not built
-    yet; Ad ID declaration saved, not sent.
+  **Status 2026-12-13:**
+  - Cannonfire: Android 1.0.1 (versionCode 2) + 13+ / Data safety still in Play review; iOS 1.0.1 build 4 Waiting for
+    Review (commit 307d157). UMP line in mainTemplate.gradle committed (e0fdfae).
+  - Stampede 1.0.2: Android AAB (versionCode 3, upload-key signed) built + submitted with the Ad ID declaration and
+    PUBLISHED on Play the same day; iOS build 7 Waiting for Review. UMP pinned (ca16c0e). IL2CPP symbols not uploaded
+    (optional, 26 MB, add via App bundle explorer).
+  - Arcade 1.0.2: iOS build 10 LIVE on the App Store (released 2026-12-13). Android AAB (versionCode 6) built + submitted
+    with the Ad ID declaration, in review. Its Android Build Profile has its own Player Settings override - bump
+    version / versionCode there AND in ProjectSettings every release (21da8ca).
   - AdMob GDPR + US states messages now cover all six apps (Arcade added 2026-12-12). Unity dashboard designation:
     general audience on all six. Website privacy/terms v3.0 + app-ads.txt LevelPlay lines live (one-word privacy fix zip
     pending upload).
