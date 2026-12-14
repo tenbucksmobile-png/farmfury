@@ -200,6 +200,12 @@ needing a live pass before shipping.
   - Open Unity support tickets (support-ads.unity.com/s/cases): LevelPlay COPPA flag (locked, separate from the Unity
     setting) #00950308 Cannonfire, #00950319 Stampede, #00950322 Arcade; #00950327 move Arcade's Android app out of
     "Farm Fury Old" into FarmFuryArcade (don't delete / re-create it - the Game ID would change).
+  - **2026-12-14:** LevelPlay COPPA set to "Not directed" on 5 of 6 app keys (Stampede iOS 290c01c8d still locked -
+    asked again on #00950319). Unity Ads added as a LevelPlay bidder on all six apps (Cannonfire Game IDs And 800437124 /
+    iOS 800437125, placements BP_{Banner,Interstitial,Rewarded}_{Android,iOS} created in Unity Monetization); the
+    adapter was already in every build. Cannonfire's Google (AdMob) bidder in LevelPlay was EMPTY ("Missing
+    configuration") despite the 2026-11-13 note below - the AdMob app + ad unit ids were entered on both platforms
+    2026-12-14. ironSource Ads (the network) sunsets 2026-12-31; LevelPlay mediation continues.
 
 ### Recent major work (newest first — see `docs/HISTORY.md` for full detail on each)
 
