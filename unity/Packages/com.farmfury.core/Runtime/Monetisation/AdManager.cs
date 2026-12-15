@@ -65,14 +65,25 @@ namespace FarmFury.Shared.Monetisation
                  "on iOS, the App Tracking Transparency prompt run first, then ads may be personalised where allowed.")]
         [SerializeField] private bool childDirected = true;
 
+        [Tooltip("Mixed audience (core 0.6.0): the game shows a neutral age screen and calls SetAudience with the answer. " +
+                 "Until then ads and analytics wait. A child gets child-directed ads (as childDirected on); everyone " +
+                 "else the general-audience consent flow. Overrides childDirected.")]
+        [SerializeField] private bool ageGate;
+
         [Tooltip("Development builds only: show the consent message as if the device were in the EEA.")]
         [SerializeField] private bool consentDebugEea;
 
         [Tooltip("UMP test device hashed id for consentDebugEea (UMP prints it in logcat / the Xcode console).")]
         [SerializeField] private string consentTestDeviceId;
 
-        /// <summary>True when this game's ads run child-directed (see childDirected).</summary>
-        public bool ChildDirected => childDirected;
+        /// <summary>True when this player's ads run child-directed (childDirected, or a child's answer to the age gate).</summary>
+        public bool ChildDirected => _childDirected;
+
+        /// <summary>True when the game must show its age screen and call <see cref="SetAudience"/>.</summary>
+        public bool AgeGate => ageGate;
+
+        private bool _childDirected;
+        private bool _audienceSet;
 
         [Tooltip("Levels between forced interstitials, per the GDD's 5-8 range.")]
         [SerializeField] private int interstitialLevelInterval = 6;
@@ -128,7 +139,27 @@ namespace FarmFury.Shared.Monetisation
             base.Awake();
             if (Instance != this) return;
             // Awake, so AnalyticsManager (which waits on the same flow) never starts before the audience is known.
+            if (ageGate)
+            {
+                _childDirected = true;   // the safe answer until the player says otherwise
+                PrivacyConsent.AwaitAudience();
+                return;
+            }
+            _childDirected = childDirected;
+            _audienceSet = true;
             PrivacyConsent.Begin(childDirected, consentDebugEea, consentTestDeviceId);
+        }
+
+        /// <summary>Mixed audience (ageGate on): the player's answer to the game's neutral age screen. A child (under the
+        /// game's age of consent, normally 13) gets child-directed ads with no device id and no consent prompts; anyone
+        /// else the general-audience consent flow. Only the first call counts for this session; the game stores the
+        /// answer and passes it again on every launch.</summary>
+        public void SetAudience(bool isChild)
+        {
+            if (!ageGate || _audienceSet) return;
+            _audienceSet = true;
+            _childDirected = isChild;
+            PrivacyConsent.Begin(isChild, consentDebugEea, consentTestDeviceId);
         }
 
         private void Start()
@@ -149,7 +180,7 @@ namespace FarmFury.Shared.Monetisation
             }
 
             // Must run before Init — see class doc comment.
-            if (childDirected)
+            if (_childDirected)
             {
                 LevelPlay.SetMetaData("is_child_directed", "true");
                 LevelPlay.SetMetaData("is_deviceid_optout", "true");

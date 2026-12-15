@@ -1,11 +1,11 @@
 {
   "package": "com.farmfury.core",
-  "version": "0.5.0",
-  "tag": "core-0.5.0",
-  "commit": "0b1683d10648c4a7ea2ceaf2d92f0da712eff4c3",
-  "synced_at": "2026-12-10T09:14:24",
+  "version": "0.6.0",
+  "tag": "core-0.6.0",
+  "commit": "4aa835ac529c7d487f752e0528d4b8b74c8acced",
+  "synced_at": "2026-12-15T20:24:24",
   "files": {
-    "CHANGELOG.md": "16df99f356f628ec44b5ec4856d0d52a5bd480b65693cf6db5285ab56c467837",
+    "CHANGELOG.md": "9a4e3fab4a3b5c29b6ef37e5058ac635029302b3162a5f6e772cfa06182c9399",
     "CHANGELOG.md.meta": "50090b49ff4d15b5015b9b39e1404bad8c652e9f4c3f77fe92fdd6e745748b19",
     "Editor.meta": "12a52c9c1617b7d193527c990277d10834c6e66194d68f43ee45e1aeacacdfe4",
     "Editor/FarmFuryConsentDependencies.xml": "ab568129407d08c0dbaaddfcfbdba976cf6648296243ac3c027d43485df33028",
@@ -17,7 +17,7 @@
     "Runtime/FarmFury.Shared.asmdef": "9645def050fe06e0fd7d77b30ea1e9cb2015d039d502b9b1ebf8ad4baa5fc137",
     "Runtime/FarmFury.Shared.asmdef.meta": "ea300fa38336c1bf0350c027f7db684e2d891388a0f55e8b45c893554ad42c87",
     "Runtime/Monetisation.meta": "e924d635539de76b0e70e53b5b0b72b785dad5029699cfb324d936429cd3975d",
-    "Runtime/Monetisation/AdManager.cs": "3890d761c21d5ea56dbdd8bca61e7bbb6eaf048645844a071de393b0d89df3a4",
+    "Runtime/Monetisation/AdManager.cs": "a062802e470b2ca5017151770ad6cd2280468c109182d9037a75f78af973d3b0",
     "Runtime/Monetisation/AdManager.cs.meta": "de849807ef2add4c72c2a0021c77fa781443c2c02b941c2ef8006d58b16ed3d4",
     "Runtime/Monetisation/AnalyticsManager.cs": "3a35e4630723231cf059cd1d5f60b5ed28810c1f5dd6b2bb3a146c298111561c",
     "Runtime/Monetisation/AnalyticsManager.cs.meta": "0ab68143605749ee27c6d56f3b8134aa2831371548bb80339af6581cbddf7168",
@@ -25,7 +25,7 @@
     "Runtime/Monetisation/IAdPolicy.cs.meta": "6f2635f72be6f07bd6c84661fbaadf07d3c0c740e5cfda114b1b50b0a8cfd30f",
     "Runtime/Monetisation/IStoreBackend.cs": "c9d58609f06b1a23ac5ce0ae328ed396a837d1f06e5b62d5b6406459bc47ceb0",
     "Runtime/Monetisation/IStoreBackend.cs.meta": "282c207ffd4676928c974663252d0501c5728aeb9483ba5c8d542f2b8622505d",
-    "Runtime/Monetisation/PrivacyConsent.cs": "29b6ace969704867e81eacd723501b3d4db424bade2b12a1d3bb5cb80fa45394",
+    "Runtime/Monetisation/PrivacyConsent.cs": "3d9ef99de360fa0c95fe292a8028b903e67481aca033059e2c8086cfd68848fb",
     "Runtime/Monetisation/PrivacyConsent.cs.meta": "1a17250de35aab47be4f66a32aca9e47c7048996afdb025eb43f27268744a7e5",
     "Runtime/Monetisation/ShopPromoPacer.cs": "bf68680377d83fa26a0f47813413ca22ecf8bb2a85a39cc6cde0a79c6a4c33dd",
     "Runtime/Monetisation/ShopPromoPacer.cs.meta": "d773737b2c3b88d3393d6fa5f0253d2b8e55488e484e428dc9b0e9babc28bf43",
@@ -113,7 +113,7 @@
     "Tests/Editor/SharedCoreTests.cs.meta": "d66cf3fe61738c6431ea8a4f21862ba128dbe68af49d6910753151ba911d133d",
     "Tests/Editor/StoreAndArtTests.cs": "6ed1959e2d123c55f060620a8aba2157c016cee22cd383ac7f48d7061ed2df9d",
     "Tests/Editor/StoreAndArtTests.cs.meta": "0258ce0c37b2eda51c29a52a7f39d39baa88e85b14ecb5d4729a9dfef3764e13",
-    "package.json": "940e73bba01d7fc60c26be6c86aae9c9cf9fdd079c781fd249d1f0ccf5c818e7",
+    "package.json": "fb3864ebc9f87d0dc132f72bd3e01cda3574246bf9cbdaedcd4ec7e9ec872cb0",
     "package.json.meta": "9756a349df4b4171861ba6f8637d0b7796e224113fa3653c1592b5045a08cbae"
   }
 }

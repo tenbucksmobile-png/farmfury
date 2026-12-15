@@ -1,5 +1,14 @@
 # Changelog – com.farmfury.core
 
+## 0.6.0 – 2026-12-15
+- Mixed audience with a neutral age screen (Google Play Families policy for a game that appeals to children but is not
+  only for them). `AdManager` gains serialized `ageGate` (default off = unchanged) and `SetAudience(bool isChild)`;
+  with `ageGate` on, ads and analytics wait until the game calls `SetAudience` with the answer to its age screen. A
+  child gets child-directed ads (`is_child_directed`, device id opted out, no UMP / ATT); anyone else the 0.5.0
+  general-audience consent flow. `AdManager.ChildDirected` is now this player's value; `AdManager.AgeGate` added.
+- `PrivacyConsent.AwaitAudience()` and `Stage.AwaitingAudience`: `WhenReady` queues until `Begin`, and a
+  child-directed `Begin` now runs the queued actions.
+
 ## 0.5.0 – 2026-12-10
 - Audience switch for a game leaving Google Play's Families programme / Apple's Kids category. `AdManager` gains
   serialized `childDirected` (default **true** = unchanged behaviour), `consentDebugEea`, `consentTestDeviceId`.
