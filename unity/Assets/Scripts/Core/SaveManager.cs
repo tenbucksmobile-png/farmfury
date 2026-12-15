@@ -29,6 +29,7 @@ namespace FarmFury.Core
         private const string CompletedCountKey = "FF_CompletedCount";
         private const string BossClearedKeyPrefix = "FF_BossCleared_";
         private const string LastWorldKey = "FF_LastWorld";
+        private const string BirthYearKey = "FF_BirthYear";
         private const string LastLineupKey = "FF_LastLineup";
         private const string CoinBalanceKey = "FF_Coins";
         private const string AdsRemovedKey = "FF_AdsRemoved";
@@ -379,6 +380,14 @@ namespace FarmFury.Core
             }
             _newlyUnlockedAnimals.AddRange(lockedBefore.Where(IsAnimalUnlocked));
             return opened;
+        }
+
+        /// <summary>The year of birth given on the age screen (mixed audience, 1.0.2); 0 = not asked yet. Never reset by
+        /// Reset Progress: the answer is about the player, not the save.</summary>
+        public int BirthYear
+        {
+            get => PlayerPrefs.GetInt(BirthYearKey, 0);
+            set { PlayerPrefs.SetInt(BirthYearKey, value); PlayerPrefs.Save(); }
         }
 
         public int LastPlayedWorld

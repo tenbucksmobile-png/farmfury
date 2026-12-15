@@ -2031,6 +2031,7 @@ MonoBehaviour:
   androidBannerAdUnitId: rrhw0hhrp8cbibo3
   iosBannerAdUnitId: xpfpse4z5v88lglq
   childDirected: 0
+  ageGate: 1
   consentDebugEea: 0
   consentTestDeviceId: 
   enableTestSuite: 1

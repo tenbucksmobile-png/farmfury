@@ -1091,8 +1091,11 @@ public static partial class SceneSetup
         Set("iosRewardedAdUnitId", LevelPlayIosRewarded);
         Set("iosInterstitialAdUnitId", LevelPlayIosInterstitial);
         Set("iosBannerAdUnitId", LevelPlayIosBanner);
-        // General audience (13+) since 1.0.1 (2026-12-10): not child-directed; consent via PrivacyConsent (UMP + ATT).
+        // Mixed audience since 1.0.2 (2026-12-15, after Play rejected 1.0.1 as 13+): a neutral age screen
+        // (UI/Flow/AgeGateScreen) decides per player - under 13 child-directed, everyone else general audience with
+        // consent via PrivacyConsent (UMP + ATT). childDirected stays false (unused while ageGate is on).
         so.FindProperty("childDirected").boolValue = false;
+        so.FindProperty("ageGate").boolValue = true;
         so.ApplyModifiedProperties();
         Debug.Log("[FarmFury] AdManager LevelPlay config: Android key " + (string.IsNullOrEmpty(LevelPlayAndroidAppKey) ? "MISSING" : "set") +
                   ", iOS key " + (string.IsNullOrEmpty(LevelPlayIosAppKey) ? "MISSING" : "set") + ".");

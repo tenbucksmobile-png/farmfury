@@ -199,6 +199,29 @@ namespace FarmFury.UI
             EnterLanding();
             Landing.ShowTitle();     // the game opens on the PRESS START page; every later return lands on the menu page
             ApplyState(_gm.State);   // the boot state is already MainMenu, so EnterLanding fires no change event
+            StartAgeGate();
+        }
+
+        /// <summary>
+        /// Mixed audience (1.0.2): with AdManager.ageGate on, ads and analytics wait for the player's age. A stored answer
+        /// is passed on at once; otherwise the neutral age screen opens over the title page on first launch.
+        /// </summary>
+        private void StartAgeGate()
+        {
+            var ads = AdManager.Instance;
+            if (ads == null || !ads.AgeGate) return;
+            int stored = SaveManager.Instance != null ? SaveManager.Instance.BirthYear : 0;
+            if (stored != 0)
+            {
+                ads.SetAudience(AgeGateScreen.IsChild(stored));
+                return;
+            }
+            var gate = Add(new AgeGateScreen(CanvasTransform, _menuArt, _shopArt, year =>
+            {
+                if (SaveManager.Instance != null) { SaveManager.Instance.BirthYear = year; }
+                AdManager.Instance?.SetAudience(AgeGateScreen.IsChild(year));
+            }));
+            gate.Show();
         }
 
         private void OnDestroy()
