@@ -214,6 +214,18 @@ needing a live pass before shipping.
   ageGate on. Version 1.0.2 (versionCode 3, iOS build 6 - the first on Xcode 27.2 / iOS 27 SDK, Apple's April 2027
   minimum). Play target audience 6-8 .. 18+ (Families policy, neutral age screen); LevelPlay COPPA "Partially directed"
   on both app keys. Unseen in Play mode.
+  **Submitted 2026-12-15:** Android 1.0.2 (versionCode 3, AAB built by the user, has the AD_ID permission) sent to
+  Play review as a full production rollout together with the target audience (6+) and Data safety changes. Play flagged
+  "an active artifact lacks AD_ID": that is version 1 (1.0) still on the internal-testing track, from the Families
+  build; ignored for this release ("Release without permission"). Replace internal testing with a current build to
+  clear it for good. iOS: build 5 (Xcode 26.5) on TestFlight; build 6 is the first on Xcode 27.2.0 (Experimental) in
+  Build Automation - check it, then submit 1.0.2 to App Store review (replaces 1.0.1 build 4, still waiting).
+  Arcade 1.0.3 (same age screen, own copy) is on Arcade's `release/1.0.3` branch, compiled with 6000.5.0f1, not built.
+- **January 2027 marketing plan (2026-12-15):** `docs/marketing/Cannonfire_January_2027_Plan.md` - Cannonfire-led
+  relaunch (12 Jan), 15 short scripts, game-intent hashtags instead of kids/cartoon ones, store-page fixes, tracking
+  links, paid seeding (needs the user's go-ahead). All its voice lines are generated (ElevenLabs, two takes each) in
+  `FarmFury_Technical/FarmFury_Artwork/Video/Eleven_Audio` (`cf_*`, `<animal>_1[4-7].*`, `robot_*_cf_*`); the
+  Overlord's saved voice was deleted, so his lines use the stock "Brian" voice.
 
 ### Recent major work (newest first — see `docs/HISTORY.md` for full detail on each)
 
