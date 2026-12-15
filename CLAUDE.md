@@ -200,12 +200,20 @@ needing a live pass before shipping.
   - Open Unity support tickets (support-ads.unity.com/s/cases): LevelPlay COPPA flag (locked, separate from the Unity
     setting) #00950308 Cannonfire, #00950319 Stampede, #00950322 Arcade; #00950327 move Arcade's Android app out of
     "Farm Fury Old" into FarmFuryArcade (don't delete / re-create it - the Game ID would change).
-  - **2026-12-14:** LevelPlay COPPA set to "Not directed" on 5 of 6 app keys (Stampede iOS 290c01c8d still locked -
-    asked again on #00950319). Unity Ads added as a LevelPlay bidder on all six apps (Cannonfire Game IDs And 800437124 /
+  - **2026-12-14:** LevelPlay COPPA set to "Not directed" on 5 of 6 app keys; Stampede iOS 290c01c8d followed on
+    2026-12-15 after Unity reset it (#00950319) - all six are Not directed now. Unity Ads added as a LevelPlay bidder on all six apps (Cannonfire Game IDs And 800437124 /
     iOS 800437125, placements BP_{Banner,Interstitial,Rewarded}_{Android,iOS} created in Unity Monetization); the
     adapter was already in every build. Cannonfire's Google (AdMob) bidder in LevelPlay was EMPTY ("Missing
     configuration") despite the 2026-11-13 note below - the AdMob app + ad unit ids were entered on both platforms
     2026-12-14. ironSource Ads (the network) sunsets 2026-12-31; LevelPlay mediation continues.
+
+- **Mixed audience (2026-12-15, after Play rejected 1.0.1 as 13+ - "characters that appeal primarily to children"):**
+  core 0.6.0 adds `AdManager.ageGate` + `SetAudience(isChild)` and `PrivacyConsent.AwaitAudience`; Cannonfire's
+  `UI/Flow/AgeGateScreen` asks the year of birth on first launch (blank start, no skip, `FF_BirthYear`); possibly under
+  13 -> child-directed ads, no UMP / ATT, else the general-audience flow. `SceneSetup.WireAdManagerConfig` sets
+  ageGate on. Version 1.0.2 (versionCode 3, iOS build 6 - the first on Xcode 27.2 / iOS 27 SDK, Apple's April 2027
+  minimum). Play target audience 6-8 .. 18+ (Families policy, neutral age screen); LevelPlay COPPA "Partially directed"
+  on both app keys. Unseen in Play mode.
 
 ### Recent major work (newest first — see `docs/HISTORY.md` for full detail on each)
 
