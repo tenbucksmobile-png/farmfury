@@ -1,11 +1,11 @@
 {
   "package": "com.farmfury.core",
-  "version": "0.6.0",
-  "tag": "core-0.6.0",
-  "commit": "4aa835ac529c7d487f752e0528d4b8b74c8acced",
-  "synced_at": "2026-12-15T20:24:24",
+  "version": "0.6.1",
+  "tag": "core-0.6.1",
+  "commit": "e8b9d6fd091a3956146b53a89528e3d3e1c4b27e",
+  "synced_at": "2026-12-16T18:41:30",
   "files": {
-    "CHANGELOG.md": "9a4e3fab4a3b5c29b6ef37e5058ac635029302b3162a5f6e772cfa06182c9399",
+    "CHANGELOG.md": "bb6b5c1eb82d4f30826bf51024d0a799fb9ded67079e40a73531e2d9168b5c33",
     "CHANGELOG.md.meta": "50090b49ff4d15b5015b9b39e1404bad8c652e9f4c3f77fe92fdd6e745748b19",
     "Editor.meta": "12a52c9c1617b7d193527c990277d10834c6e66194d68f43ee45e1aeacacdfe4",
     "Editor/FarmFuryConsentDependencies.xml": "ab568129407d08c0dbaaddfcfbdba976cf6648296243ac3c027d43485df33028",
@@ -17,7 +17,7 @@
     "Runtime/FarmFury.Shared.asmdef": "9645def050fe06e0fd7d77b30ea1e9cb2015d039d502b9b1ebf8ad4baa5fc137",
     "Runtime/FarmFury.Shared.asmdef.meta": "ea300fa38336c1bf0350c027f7db684e2d891388a0f55e8b45c893554ad42c87",
     "Runtime/Monetisation.meta": "e924d635539de76b0e70e53b5b0b72b785dad5029699cfb324d936429cd3975d",
-    "Runtime/Monetisation/AdManager.cs": "a062802e470b2ca5017151770ad6cd2280468c109182d9037a75f78af973d3b0",
+    "Runtime/Monetisation/AdManager.cs": "457bfff11484829d6340f44959afbb3b13fa2951f20145254753af5e7bc0a954",
     "Runtime/Monetisation/AdManager.cs.meta": "de849807ef2add4c72c2a0021c77fa781443c2c02b941c2ef8006d58b16ed3d4",
     "Runtime/Monetisation/AnalyticsManager.cs": "3a35e4630723231cf059cd1d5f60b5ed28810c1f5dd6b2bb3a146c298111561c",
     "Runtime/Monetisation/AnalyticsManager.cs.meta": "0ab68143605749ee27c6d56f3b8134aa2831371548bb80339af6581cbddf7168",
@@ -113,7 +113,7 @@
     "Tests/Editor/SharedCoreTests.cs.meta": "d66cf3fe61738c6431ea8a4f21862ba128dbe68af49d6910753151ba911d133d",
     "Tests/Editor/StoreAndArtTests.cs": "6ed1959e2d123c55f060620a8aba2157c016cee22cd383ac7f48d7061ed2df9d",
     "Tests/Editor/StoreAndArtTests.cs.meta": "0258ce0c37b2eda51c29a52a7f39d39baa88e85b14ecb5d4729a9dfef3764e13",
-    "package.json": "fb3864ebc9f87d0dc132f72bd3e01cda3574246bf9cbdaedcd4ec7e9ec872cb0",
+    "package.json": "7843fd45bf3ddffb0895495a62da458f38a5d33399336610bbfe2179ce847c56",
     "package.json.meta": "9756a349df4b4171861ba6f8637d0b7796e224113fa3653c1592b5045a08cbae"
   }
 }

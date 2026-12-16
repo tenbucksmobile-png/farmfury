@@ -1,5 +1,11 @@
 # Changelog – com.farmfury.core
 
+## 0.6.1 – 2026-12-16
+- Fix: a rewarded ad's reward was dropped on Android (Cannonfire: "Watch Ad" revive froze, no animal added). The ad
+  watchdog timers counted wall-clock time, including the time Unity is stopped behind the ad's own activity; on resume
+  the 8 s open timeout fired before LevelPlay's queued callbacks and resolved the ad as failed. The timers now count
+  only time the game is running (each frame adds at most 0.1 s). Interstitials used the same timer.
+
 ## 0.6.0 – 2026-12-15
 - Mixed audience with a neutral age screen (Google Play Families policy for a game that appeals to children but is not
   only for them). `AdManager` gains serialized `ageGate` (default off = unchanged) and `SetAudience(bool isChild)`;

@@ -225,6 +225,14 @@ needing a live pass before shipping.
   12.0-13.0); `Editor/PodfileDeploymentTarget.cs` (PostProcessBuild 45, between the resolver's Podfile and pod install)
   lifts every pod to `iOSTargetOSVersionString`; #8 archived and uploaded. Stampede and Arcade need the same file before
   their next Xcode 27.2 cloud build.
+  **Verified on a device 2026-12-16** (HONOR X5b Plus, Play 1.0.2, user: "the age worked and ads are pulling through"):
+  age screen works; logcat shows PrivacyConsent ready (canRequestAds, gdpr false in ZA), LevelPlay initialized, banners
+  filled (ironsourceads bidding), revives granted.
+  **Bug found the same day: "Watch Ad" on the revive prompt froze and added no animal** - the ad watchdog in core counted
+  wall-clock time while Unity was stopped behind the ad's activity, so its 8 s open timeout fired on resume before
+  LevelPlay's queued callbacks and dropped the reward. Fixed in **core 0.6.1** (timers count only running time; tag
+  core-0.6.1, local in FarmFury_Shared, not pushed), synced here, compiles; needs a new build (1.0.3) to reach players.
+  Stampede's and Arcade's own AdManagers have the same WaitForSecondsRealtime watchdog.
   Arcade 1.0.3 (same age screen, own copy) is on Arcade's `release/1.0.3` branch, compiled with 6000.5.0f1, not built.
 - **January 2027 marketing plan (2026-12-15):** `docs/marketing/Cannonfire_January_2027_Plan.md` - Cannonfire-led
   relaunch (12 Jan), 15 short scripts, game-intent hashtags instead of kids/cartoon ones, store-page fixes, tracking
@@ -1247,7 +1255,7 @@ needing a live pass before shipping.
 (source: `Desktop\FarmFury_Shared`, GitHub `farmfury_shared`; plan: `Desktop\Farm Fury Shared Architecture – Reference
 for Claude Code.md`). **Never edit it here** - change FarmFury_Shared, release a tag, then
 `python ..\FarmFury_Shared\Tools\sync_shared.py unity core <version>` from this repo's root (the script refuses
-hand-edited copies). Current: core 0.4.1.
+hand-edited copies). Current: core 0.6.1.
 
 - It provides (Cannonfire's own copies were deleted): `MonoSingleton` (`FarmFury.Shared.Utilities`); `UIKit`,
   `SafeAreaFitter`, `FitContent`, `HoldButton`, `HoldThenFade`, `HangingSignDrop`, `SpinAroundY`, `ZoomedCover`,
