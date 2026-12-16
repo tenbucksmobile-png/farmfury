@@ -192,6 +192,8 @@ def end_card(path):
     by = y + 360
     img.alpha_composite(apple, ((W - total) // 2, by))
     img.alpha_composite(google, ((W - total) // 2 + apple.width + gap, by + (bh - gh) // 2))
+    d.text((W // 2, by + bh + 60), "www.farmfurygames.com", font=ImageFont.truetype(str(CAPTION_FONT), 70),
+           fill=(255, 214, 40), anchor="ma", stroke_width=7, stroke_fill=(0, 0, 0))
     img.convert("RGB").save(path)
     return path
 

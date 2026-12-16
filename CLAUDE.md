@@ -233,12 +233,20 @@ needing a live pass before shipping.
   LevelPlay's queued callbacks and dropped the reward. Fixed in **core 0.6.1** (timers count only running time; tag
   core-0.6.1, pushed), synced here, compiles. **Version 1.0.3** (versionCode 4, iOS build 7) bumped 2026-12-16 to ship it.
   Stampede's and Arcade's own AdManagers have the same WaitForSecondsRealtime watchdog.
+  **iOS 1.0.3 build 7 submitted 2026-12-16, Waiting for Review** (1.0.2 build 6 removed from review; the same version
+  record renamed 1.0.3; review notes + What's New rewritten for the age screen). Stampede main has the fix (f2d2f68).
   Arcade 1.0.3 (same age screen, own copy) is on Arcade's `release/1.0.3` branch, compiled with 6000.5.0f1, not built.
 - **January 2027 marketing plan (2026-12-15):** `docs/marketing/Cannonfire_January_2027_Plan.md` - Cannonfire-led
   relaunch (12 Jan), 15 short scripts, game-intent hashtags instead of kids/cartoon ones, store-page fixes, tracking
   links, paid seeding (needs the user's go-ahead). All its voice lines are generated (ElevenLabs, two takes each) in
   `FarmFury_Technical/FarmFury_Artwork/Video/Eleven_Audio` (`cf_*`, `<animal>_1[4-7].*`, `robot_*_cf_*`); the
   Overlord's saved voice was deleted, so his lines use the stock "Brian" voice.
+  **Shorts (2026-12-16, user-approved style):** `tools/shorts/camera_cut.py` - a virtual camera over scrcpy recordings
+  (`tools/review/sessions/`): wide aim -> follow the animal (real speed) -> hit at half speed -> slow collapse -> end card
+  (logo, store badges, www.farmfurygames.com) with Bessie's "Farm Fury Cannonfire... come help us out!". Rendered into
+  `.../Video/FarmFury_Cannonfire/January/`: Meadow Ruins C01 C03 C04 C05 C10, Frozen Tundra FT1-FT5, unlock NC1 and
+  swap SW1 (multi-segment `SegCut`). Bird tracks come from frame differencing (see the FT entries). Next recordings:
+  the Meadow Ruins boss level and more characters once unlocked.
 
 ### Recent major work (newest first — see `docs/HISTORY.md` for full detail on each)
 
