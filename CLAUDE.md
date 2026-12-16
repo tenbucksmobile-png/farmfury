@@ -231,7 +231,7 @@ needing a live pass before shipping.
   **Bug found the same day: "Watch Ad" on the revive prompt froze and added no animal** - the ad watchdog in core counted
   wall-clock time while Unity was stopped behind the ad's activity, so its 8 s open timeout fired on resume before
   LevelPlay's queued callbacks and dropped the reward. Fixed in **core 0.6.1** (timers count only running time; tag
-  core-0.6.1, local in FarmFury_Shared, not pushed), synced here, compiles; needs a new build (1.0.3) to reach players.
+  core-0.6.1, pushed), synced here, compiles. **Version 1.0.3** (versionCode 4, iOS build 7) bumped 2026-12-16 to ship it.
   Stampede's and Arcade's own AdManagers have the same WaitForSecondsRealtime watchdog.
   Arcade 1.0.3 (same age screen, own copy) is on Arcade's `release/1.0.3` branch, compiled with 6000.5.0f1, not built.
 - **January 2027 marketing plan (2026-12-15):** `docs/marketing/Cannonfire_January_2027_Plan.md` - Cannonfire-led
