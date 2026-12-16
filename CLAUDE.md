@@ -218,8 +218,13 @@ needing a live pass before shipping.
   Play review as a full production rollout together with the target audience (6+) and Data safety changes. Play flagged
   "an active artifact lacks AD_ID": that is version 1 (1.0) still on the internal-testing track, from the Families
   build; ignored for this release ("Release without permission"). Replace internal testing with a current build to
-  clear it for good. iOS: build 5 (Xcode 26.5) on TestFlight; build 6 is the first on Xcode 27.2.0 (Experimental) in
-  Build Automation - check it, then submit 1.0.2 to App Store review (replaces 1.0.1 build 4, still waiting).
+  clear it for good. iOS: build 5 (Xcode 26.5) on TestFlight; build 6 (Xcode 27.2.0) **submitted 2026-12-16 as 1.0.2,
+  Waiting for Review** (1.0.1 build 4 removed from review; the same version record was renamed 1.0.2).
+  Android 1.0.2 was **published on Play 2026-12-15** (target audience 6+, Data safety, Ad ID approved).
+  **Xcode 27.2 needs pods at iOS 15.0+:** cloud build #7 failed to archive (UnityAds / IronSource pods declare
+  12.0-13.0); `Editor/PodfileDeploymentTarget.cs` (PostProcessBuild 45, between the resolver's Podfile and pod install)
+  lifts every pod to `iOSTargetOSVersionString`; #8 archived and uploaded. Stampede and Arcade need the same file before
+  their next Xcode 27.2 cloud build.
   Arcade 1.0.3 (same age screen, own copy) is on Arcade's `release/1.0.3` branch, compiled with 6000.5.0f1, not built.
 - **January 2027 marketing plan (2026-12-15):** `docs/marketing/Cannonfire_January_2027_Plan.md` - Cannonfire-led
   relaunch (12 Jan), 15 short scripts, game-intent hashtags instead of kids/cartoon ones, store-page fixes, tracking
