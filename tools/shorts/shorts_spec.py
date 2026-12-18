@@ -367,7 +367,7 @@ SHORTS = [
             {"file": "bessie_17.2", "at": 11.0, "caption": "Bosses don't fall easy. Bring the tower down under them."},
             {"file": "robot_overlord_17.4", "at": 14.0, "caption": "Build HIGHER."},
             {"file": "bessie_17.6", "at": 15.5, "caption": "Load her up."},
-            {"file": "cluck_17.6", "at": 16.5, "caption": "Cluck. Chase. Collect. CHAOS!"},
+            {"file": "cluck_pat", "at": 16.5, "caption": "Pull! Aim! TOPPLE!"},  # 2026-12-18: was Arcade's "Cluck. Chase. Collect. CHAOS!"
         ],
     },
 ]

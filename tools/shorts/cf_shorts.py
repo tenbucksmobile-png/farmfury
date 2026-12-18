@@ -312,13 +312,15 @@ def render_shot(shot, dur, footage, tmp, idx):
     if src.get("fit"):
         vf = (f"[0:v]setpts=PTS/{speed},fps={FPS},split[a][b];"
               f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:2,eq=brightness=-0.15[bg];"
-              f"[b]scale={W}:-2[fg];[bg][fg]overlay=0:(H-h)/2,format=yuv420p[v]")
+              f"[b]scale={W}:-2[fg];[bg][fg]overlay=0:(H-h)/2,format=yuv420p,tpad=stop_mode=clone:stop_duration={dur:.3f}[v]")
     else:
         x = float(src.get("x", 0.5))
         vf = (f"[0:v]setpts=PTS/{speed},fps={FPS},scale=-2:{H},"
-              f"crop={W}:{H}:(iw-{W})*{x:.3f}:0,format=yuv420p[v]")
-    af = f"[0:a]atempo={max(speed, 0.5):.3f},volume={GAME_AUDIO_VOLUME}[a]" if speed != 1 else \
-        f"[0:a]volume={GAME_AUDIO_VOLUME}[a]"
+              f"crop={W}:{H}:(iw-{W})*{x:.3f}:0,format=yuv420p,tpad=stop_mode=clone:stop_duration={dur:.3f}[v]")
+    # tpad / apad: a source shorter than the shot holds its last frame (2026-12-18: short Kling clips cut the
+    # segment short and the picture drifted ahead of the voices); -t below trims to the shot length.
+    af = f"[0:a]atempo={max(speed, 0.5):.3f},volume={GAME_AUDIO_VOLUME},apad[a]" if speed != 1 else \
+        f"[0:a]volume={GAME_AUDIO_VOLUME},apad[a]"
     run([FFMPEG, "-y", "-ss", f"{float(src['in']):.3f}", "-t", f"{src_len:.3f}", "-i", str(src["src"]),
          "-filter_complex", vf + ";" + af, "-map", "[v]", "-map", "[a]", "-t", f"{dur:.3f}",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-ar", "48000", "-ac", "2", str(out)])
@@ -363,9 +365,12 @@ def render(spec, take, footage):
         layers = []
         for t in texts:
             layers.append((text_layer(t["text"], t.get("kind", "hook")), t["t"][0], t["t"][1]))
-        for v in voices:
-            if v["caption"]:
-                layers.append((text_layer(v["caption"], "caption"), v["at"], v["at"] + v["dur"] + 0.25))
+        captioned = sorted((v for v in voices if v["caption"]), key=lambda v: v["at"])
+        for i, v in enumerate(captioned):
+            end = v["at"] + v["dur"] + 0.25
+            if i + 1 < len(captioned):                      # clear before the next caption (2026-12-18: they overlapped)
+                end = min(end, captioned[i + 1]["at"] - 0.02)
+            layers.append((text_layer(v["caption"], "caption"), v["at"], end))
 
         inputs = ["-i", str(joined)]
         for n, (img, _, _) in enumerate(layers):

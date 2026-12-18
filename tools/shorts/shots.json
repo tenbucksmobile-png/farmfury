@@ -1,0 +1,274 @@
+{
+ "c01_tower_falls": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 201.5,
+  "x": 0.76
+ },
+ "c01_aim": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 197.3,
+  "x": 0.08
+ },
+ "c01_flight_hit": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 200.0,
+  "x": 0.76
+ },
+ "c01_cleared": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 205.0,
+  "x": 0.76
+ },
+ "c02_carousel": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 305.0,
+  "x": 0.42
+ },
+ "c02_cluck": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 264.5,
+  "x": 0.79
+ },
+ "c02_bessie": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 401.5,
+  "x": 0.87
+ },
+ "c03_aim": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 311.0,
+  "x": 0.08
+ },
+ "c03_flight": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 312.5,
+  "x": 0.82
+ },
+ "c03_stars": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 222.0,
+  "x": 0.5
+ },
+ "c04_fortress": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 424.0,
+  "x": 0.81
+ },
+ "c04_slam": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 428.5,
+  "x": 0.81
+ },
+ "c04_shot": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 426.0,
+  "x": 0.81
+ },
+ "c05_eggs": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 265.5,
+  "x": 0.79
+ },
+ "c05_flight": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 262.0,
+  "x": 0.79
+ },
+ "c05_heap": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 269.0,
+  "x": 0.79
+ },
+ "c06_miss": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 94.0,
+  "x": 0.82
+ },
+ "c06_retry": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 127.5,
+  "x": 0.82
+ },
+ "c08_last_robot": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 369.0,
+  "x": 0.84
+ },
+ "c08_pan": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 371.0,
+  "x": 0.5
+ },
+ "c08_one_shot": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 435.5,
+  "x": 0.81
+ },
+ "c09_w1": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 316.0,
+  "x": 0.82
+ },
+ "c10_topple_1": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 200.5,
+  "x": 0.76
+ },
+ "c10_topple_2": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 315.5,
+  "x": 0.82
+ },
+ "c10_topple_3": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 366.5,
+  "x": 0.86
+ },
+ "c13_falling": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 316.0,
+  "x": 0.82
+ },
+ "c13_aim_flight": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 363.0,
+  "x": 0.84
+ },
+ "c13_pan": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 370.5,
+  "x": 0.5
+ },
+ "c13_signoff": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 444.0,
+  "fit": true
+ },
+ "c14_first_launch": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 312.0,
+  "x": 0.82
+ },
+ "c15b_aim": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 361.5,
+  "x": 0.08
+ },
+ "c15b_ability": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 263.5,
+  "x": 0.79
+ },
+ "c15b_topple": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 366.0,
+  "x": 0.84
+ },
+ "c15c_lineup": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 304.5,
+  "x": 0.42
+ },
+ "c15c_stone": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 428.5,
+  "x": 0.81
+ },
+ "c15c_more": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 372.0,
+  "x": 0.5
+ },
+ "c14_wall": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/Ep13_Clips/ep13_13.10_walls.mp4",
+  "in": 0.0,
+  "x": 0.5
+ },
+ "c15a_wall": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/Ep13_Clips/ep13_13.10_walls.mp4",
+  "in": 0.0,
+  "x": 0.5
+ },
+ "c14_bounce": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/C15_Clips/c15a_bounce.mp4",
+  "in": 1.6,
+  "x": 0.5
+ },
+ "c15a_charge": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/C15_Clips/c15a_bounce.mp4",
+  "in": 1.2,
+  "x": 0.5
+ },
+ "c14_look_up": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/C15_Clips/shots/c15a_bessie.mp4",
+  "in": 0.0,
+  "x": 0.5
+ },
+ "c15a_percy": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/C15_Clips/shots/c15a_percy.mp4",
+  "in": 0.0,
+  "x": 0.5
+ },
+ "c15a_bessie": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/C15_Clips/shots/c15a_bessie.mp4",
+  "in": 0.0,
+  "x": 0.5
+ },
+ "c15a_idea": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/C15_Clips/shots/c15a_idea.mp4",
+  "in": 0.0,
+  "x": 0.5
+ },
+ "c15a_overlord": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/Ep13_Clips/ep13_13.6_overlord.mp4",
+  "in": 0.0,
+  "x": 0.5
+ },
+ "c15b_first_fire": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/C15_Clips/c15c_fire.mp4",
+  "in": 2.4,
+  "x": 0.5
+ },
+ "c15b_gerald": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/C15_Clips/shots/c15b_gerald.mp4",
+  "in": 0.0,
+  "x": 0.5
+ },
+ "c15b_billy": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/C15_Clips/shots/c15b_billy.mp4",
+  "in": 0.0,
+  "x": 0.5
+ },
+ "c15b_powers": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/Ep05_Clips/ep05_6.2_circle.mp4",
+  "in": 0.0,
+  "x": 0.5,
+  "speed": 0.7
+ },
+ "c15c_keep": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/Ep13_Clips/ep13_13.2_commander.mp4",
+  "in": 0.0,
+  "x": 0.5
+ },
+ "c15c_boss": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/Ep13_Clips/ep13_13.3_stormbaron.mp4",
+  "in": 0.0,
+  "x": 0.5
+ },
+ "c15c_overlord": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/Ep13_Clips/ep13_13.6_overlord.mp4",
+  "in": 3.0,
+  "x": 0.5
+ },
+ "c15c_barrel": {
+  "src": "C:/Users/Personel/Desktop/FarmFury_Technical/FarmFury_Artwork/Video/C15_Clips/c15c_fire.mp4",
+  "in": 0.0,
+  "x": 0.5,
+  "speed": 0.85
+ },
+ "c15c_rule": {
+  "src": "C:/Users/Personel/Desktop/FarmFury/tools/review/sessions/ff-20261216-180845/video.mp4",
+  "in": 366.5,
+  "x": 0.86
+ }
+}
