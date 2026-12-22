@@ -56,3 +56,17 @@ the server is case-sensitive), upload the zip into that folder, Extract there, d
   `Website.framework.js.unityweb` from a plain local server ("unityFramework is not defined"); serving the .unityweb
   files with `Content-Encoding: gzip` works. Upload zip: `unity/Builds/farmfury-cannonfire-web.zip`. Not yet uploaded.
   Polish: the Full Game panel's body text is faint over the bright backdrop.
+
+## GameDistribution version (branch `gamedistribution`, on top of `web-demo`)
+
+- GD Unity SDK (github.com/GameDistribution/gd-sdk-unity) in `Assets/GameDistribution`: only `GameDistribution.cs` and
+  `Plugins/GDPlugin.jslib` (see its README_FarmFury.txt for the two fixes). asmdef + jslib compile only with the define
+  `GAMEDISTRIBUTION`, set by `WebDemoBuilder.BuildGameDistribution` for the build and removed afterwards.
+- `Core/GameDistributionBridge.cs`: creates the "GameDistribution" object with the Game Key, asks for an interstitial on
+  every level start (GD paces them), freezes + mutes the game while an ad plays.
+- `WebDemo.Portal` (true with GAMEDISTRIBUTION): no store buttons (GD terms: no links to outside domains).
+- `WebDemo.GameDistributionKey` is empty until the developer account is approved and the game created (Upload tab).
+  BuildGameDistribution refuses to build without it. The GAMEDISTRIBUTION code path has NOT been compiled yet - the
+  first build will be its compile check.
+- Listing text + thumbnails: `Desktop\FarmFury_Technical\FarmFury_Artwork\Cannonfire\GameDistribution\GD_LISTING.md`.
+- Keep website-only changes on `web-demo` and merge them in here: `git merge web-demo`.

@@ -14,6 +14,20 @@ namespace FarmFury.Core
 
         public static bool IsPlayable(WorldType world) => world == World;
 
+        /// <summary>
+        /// The GameDistribution build (define GAMEDISTRIBUTION, set by WebDemoBuilder.BuildGameDistribution): their terms
+        /// allow no links to outside domains, so the Full Game panel loses its store buttons.
+        /// </summary>
+#if GAMEDISTRIBUTION
+        public const bool Portal = true;
+#else
+        public const bool Portal = false;
+#endif
+
+        /// <summary>The Game Key from developer.gamedistribution.com (the game's Upload tab). BuildGameDistribution refuses
+        /// to build without it.</summary>
+        public const string GameDistributionKey = "";
+
         /// <summary>The full game's store pages (App Store since 2026-11-18, Google Play since 2026-11-19).</summary>
         public const string AppStoreUrl = "https://apps.apple.com/app/id6834522614";
         public const string GooglePlayUrl =

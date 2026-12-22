@@ -201,6 +201,78 @@ public static class WebDemoBuilder
         }
     }
 
+    private const string GameDistributionOutputPath = "Builds/GameDistribution";
+
+    /// <summary>
+    /// The GameDistribution upload: define GAMEDISTRIBUTION (their SDK + GameDistributionBridge: an ad on each level
+    /// start, store buttons hidden). Needs WebDemo.GameDistributionKey. Batch: -executeMethod WebDemoBuilder.BuildGameDistribution
+    /// </summary>
+    [MenuItem("FarmFury/Web Demo/Build GameDistribution")]
+    public static void BuildGameDistribution()
+    {
+        if (string.IsNullOrEmpty(FarmFury.Core.WebDemo.GameDistributionKey))
+        {
+            Debug.LogError("[WebDemoBuilder] WebDemo.GameDistributionKey is empty - copy the Game Key from developer.gamedistribution.com first.");
+            if (Application.isBatchMode) { EditorApplication.Exit(1); }
+            return;
+        }
+        BuildPortal("GAMEDISTRIBUTION", GameDistributionOutputPath);
+    }
+
+    // Portals serve the compressed files themselves (Content-Encoding), so no in-page decompression fallback; gzip, not
+    // Brotli, so the build can also be tested on http://localhost. The portal's define is set only for this build (each
+    // SDK's asmdef / jslib compiles only with its own define - the GD SDK would show ads on the website build) and the old defines are put back afterwards.
+    private static void BuildPortal(string define, string outputPath)
+    {
+        if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.WebGL)
+        {
+            EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.WebGL, BuildTarget.WebGL);
+        }
+
+        TrimToDemoContent();
+        ApplyWebSizeSettings();
+
+        var target = UnityEditor.Build.NamedBuildTarget.WebGL;
+        string definesBefore = PlayerSettings.GetScriptingDefineSymbols(target);
+        PlayerSettings.SetScriptingDefineSymbols(target, string.IsNullOrEmpty(definesBefore) ? define : definesBefore + ";" + define);
+
+        PlayerSettings.productName = "Farm Fury Cannonfire";
+        PlayerSettings.companyName = "Tenbucks Mobile";
+        PlayerSettings.WebGL.template = "APPLICATION:Default";
+        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+        PlayerSettings.WebGL.decompressionFallback = false;
+        PlayerSettings.WebGL.nameFilesAsHashes = false;
+        PlayerSettings.runInBackground = false;
+
+        BuildReport report;
+        try
+        {
+            if (Directory.Exists(outputPath)) { Directory.Delete(outputPath, true); }
+            report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = new[] { ScenePath },
+                locationPathName = outputPath,
+                target = BuildTarget.WebGL,
+                options = BuildOptions.None,
+            });
+        }
+        finally
+        {
+            PlayerSettings.SetScriptingDefineSymbols(target, definesBefore);
+        }
+        var summary = report.summary;
+        if (summary.result == BuildResult.Succeeded)
+        {
+            foreach (string dir in Directory.GetDirectories(outputPath, "*_DoNotShip")) { Directory.Delete(dir, true); }
+        }
+        Debug.Log($"[WebDemoBuilder] {define} build {summary.result} -> {outputPath}: {summary.totalSize / (1024f * 1024f):F1} MB, " +
+                  $"{summary.totalErrors} error(s), {summary.totalTime}.");
+        if (summary.result != BuildResult.Succeeded && Application.isBatchMode)
+        {
+            EditorApplication.Exit(1);
+        }
+    }
+
     // Fixed file names + index.html asking for them with ?v=<build time>: the host caches files for a day, and a new
     // query string makes browsers fetch a new upload (hashed names loop the 6000.5.6f1 WebGL build).
     private static void StampVersion()

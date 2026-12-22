@@ -13,7 +13,7 @@ namespace FarmFury.UI
     /// </summary>
     public class FullGameScreen : OverlayScreen
     {
-        private const string Stores = "Free on iPhone and Android.";
+        private const string Stores = WebDemo.Portal ? "" : "Free on iPhone and Android.";
 
         private readonly Image _badge;
         private readonly Text _title;
@@ -36,6 +36,8 @@ namespace FarmFury.UI
             _body.gameObject.AddComponent<Outline>().effectDistance = new Vector2(3f, -3f);
             UIKit.Place(_body.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 200f), new Vector2(1400f, 150f));
 
+            if (WebDemo.Portal) return;   // portal build: no store links in-game
+
             var store = PlaqueButton(Rect, "AppStore", "GET IT ON THE APP STORE", 34,
                 () => gate.Ask(() => Application.OpenURL(WebDemo.AppStoreUrl)));
             UIKit.Place(store.image.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-300f, 70f), new Vector2(560f, 100f));
@@ -49,14 +51,14 @@ namespace FarmFury.UI
         {
             var data = DataManager.Instance != null ? DataManager.Instance.GetWorldData(world) : null;
             string name = data != null && !string.IsNullOrEmpty(data.displayName) ? data.displayName : world.ToString();
-            Open($"{name} is in the full game", $"This demo has Meadow Ruins. {Stores}", data, null);
+            Open($"{name} is in the full game", $"This demo has Meadow Ruins. {Stores}".Trim(), data, null);
         }
 
         /// <summary>The demo's boss is beaten; onClosed runs when the panel is closed.</summary>
         public void ShowDemoComplete(System.Action onClosed)
         {
             var data = DataManager.Instance != null ? DataManager.Instance.GetWorldData(WorldType.FrozenTundra) : null;
-            Open("You cleared Meadow Ruins!", $"Frozen Tundra and seven more worlds are waiting in the full game. {Stores}", data, onClosed);
+            Open("You cleared Meadow Ruins!", $"Frozen Tundra and seven more worlds are waiting in the full game. {Stores}".Trim(), data, onClosed);
         }
 
         private void Open(string title, string body, WorldData badgeWorld, System.Action onClosed)

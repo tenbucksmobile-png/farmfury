@@ -1,0 +1,13 @@
+{
+    "name": "GameDistribution.SDK",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [ "GAMEDISTRIBUTION" ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
