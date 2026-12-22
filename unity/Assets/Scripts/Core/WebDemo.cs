@@ -14,6 +14,16 @@ namespace FarmFury.Core
 
         public static bool IsPlayable(WorldType world) => world == World;
 
+        /// <summary>
+        /// The CrazyGames build (define CRAZYGAMES, set by WebDemoBuilder.BuildCrazyGames): CrazyGames allows no app-store
+        /// links in-game ("App Store links are never allowed in-game"), so the Full Game panel loses its store buttons.
+        /// </summary>
+#if CRAZYGAMES
+        public const bool Portal = true;
+#else
+        public const bool Portal = false;
+#endif
+
         /// <summary>The full game's store pages (App Store since 2026-11-18, Google Play since 2026-11-19).</summary>
         public const string AppStoreUrl = "https://apps.apple.com/app/id6834522614";
         public const string GooglePlayUrl =

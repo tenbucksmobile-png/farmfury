@@ -56,3 +56,15 @@ the server is case-sensitive), upload the zip into that folder, Extract there, d
   `Website.framework.js.unityweb` from a plain local server ("unityFramework is not defined"); serving the .unityweb
   files with `Content-Encoding: gzip` works. Upload zip: `unity/Builds/farmfury-cannonfire-web.zip`. Not yet uploaded.
   Polish: the Full Game panel's body text is faint over the bright backdrop.
+
+## CrazyGames version (branch `crazygames`, on top of `web-demo`)
+
+- CrazyGames Unity SDK in `Assets/CrazySDK` + `Assets/Plugins/crazySDK.jslib` (Demo folder left out). Its asmdefs and
+  jslib compile only with the define `CRAZYGAMES`, which `WebDemoBuilder.BuildCrazyGames` sets for the build and then
+  removes (the SDK's site lock would freeze the game on any other site).
+- `Core/CrazyGamesBridge.cs`: SDK init, gameplayStart / gameplayStop when play starts / pauses, happyTime on 3 stars.
+- `WebDemo.Portal` (true with CRAZYGAMES): the Full Game panel has no store buttons (CrazyGames forbids store links).
+- Build: `-executeMethod WebDemoBuilder.BuildCrazyGames` -> `unity/Builds/CrazyGames` (gzip, no decompression
+  fallback, Default template); zip its contents as `unity/Builds/farmfury-cannonfire-crazygames.zip`. Built 2026-12-22,
+  31.6 MB, tested on localhost with `?sdk_debug=true`.
+- Keep website-only changes on `web-demo` and merge them in here: `git merge web-demo`.
