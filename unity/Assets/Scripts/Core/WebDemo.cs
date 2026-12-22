@@ -14,7 +14,9 @@ namespace FarmFury.Core
 
         public static bool IsPlayable(WorldType world) => world == World;
 
-        /// <summary>The full game's store pages (live on the App Store since 2026-11-18; Google Play still to come).</summary>
+        /// <summary>The full game's store pages (App Store since 2026-11-18, Google Play since 2026-11-19).</summary>
         public const string AppStoreUrl = "https://apps.apple.com/app/id6834522614";
+        public const string GooglePlayUrl =
+            "https://play.google.com/store/apps/details?id=com.farmfury.cannonfire&referrer=utm_source%3Dwebdemo%26utm_medium%3Dwebsite";
     }
 }

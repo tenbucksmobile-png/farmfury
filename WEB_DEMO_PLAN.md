@@ -15,7 +15,7 @@ Goal: a free demo at **www.farmfurygames.com/play/cannonfire/** - Meadow Ruins' 
 - **Meadow Ruins only:** `Core/WebDemo.cs`; `SaveManager.IsWorldUnlocked` = Meadow Ruins only, `IsWorldPurchased` =
   false. World Select shows all nine badges bright (`UI/Flow/WorldSelectScreen.cs` reports the others as
   unlocked + paid so they sort after Meadow Ruins); tapping one opens `UI/Flow/FullGameScreen.cs` ("<World> is in
-  the full game", GET IT ON THE APP STORE behind the parental gate, Google Play "coming soon"). Beating the Commander
+  the full game", GET IT ON THE APP STORE and GET IT ON GOOGLE PLAY, behind the parental gate). Beating the Commander
   (L18): Level Complete's play button opens the same panel ("You cleared Meadow Ruins!"), then World Select - no World
   Unlocked page, no New Worlds promo.
 - **Animals:** the real game's Meadow Ruins rules (Cluck; Bessie after 1 level). The other six read "FULL GAME / Joins in

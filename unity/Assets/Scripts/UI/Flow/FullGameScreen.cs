@@ -9,11 +9,11 @@ namespace FarmFury.UI
     /// Web demo (branch web-demo, after Stampede's): the "full game" panel. Opened by tapping any world other than
     /// Meadow Ruins on World Select ("&lt;World&gt; is in the full game", that world's badge), and once after the
     /// Commander (L18) is beaten ("You cleared Meadow Ruins!", Frozen Tundra's badge). The full game is on the App
-    /// Store (a GET IT ON THE APP STORE plaque, behind the parental gate); Google Play is still to come. Back / Esc closes.
+    /// Store and Google Play (one plaque each, behind the parental gate). Back / Esc closes.
     /// </summary>
     public class FullGameScreen : OverlayScreen
     {
-        private const string Stores = "Out now on the App Store - coming soon to Google Play.";
+        private const string Stores = "Free on iPhone and Android.";
 
         private readonly Image _badge;
         private readonly Text _title;
@@ -38,7 +38,10 @@ namespace FarmFury.UI
 
             var store = PlaqueButton(Rect, "AppStore", "GET IT ON THE APP STORE", 34,
                 () => gate.Ask(() => Application.OpenURL(WebDemo.AppStoreUrl)));
-            UIKit.Place(store.image.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 70f), new Vector2(560f, 100f));
+            UIKit.Place(store.image.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-300f, 70f), new Vector2(560f, 100f));
+            var play = PlaqueButton(Rect, "GooglePlay", "GET IT ON GOOGLE PLAY", 34,
+                () => gate.Ask(() => Application.OpenURL(WebDemo.GooglePlayUrl)));
+            UIKit.Place(play.image.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(300f, 70f), new Vector2(560f, 100f));
         }
 
         /// <summary>A world that isn't in the demo was tapped.</summary>
